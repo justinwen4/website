@@ -391,7 +391,7 @@ main,
 .about {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 96px);
+  gap: clamp(32px, 5vw, 80px);
   padding-top: clamp(16px, 3vw, 32px);
 }
 
@@ -405,8 +405,8 @@ main,
 
 .timeline li {
   display: grid;
-  grid-template-columns: 108px 1fr;
-  gap: 24px;
+  grid-template-columns: 108px 1fr auto;
+  gap: 18px;
   padding-block: 20px;
   border-top: 1px solid var(--border);
 }
@@ -426,6 +426,17 @@ main,
 
 .timeline .tl-current .tl-when {
   color: var(--accent);
+}
+
+.tl-role .faint {
+  white-space: nowrap;
+}
+
+.tl-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: contain;
 }
 
 .tl-role {
@@ -448,8 +459,8 @@ main,
 }
 
 .contact-lead {
-  max-width: 28ch;
-  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  max-width: 40ch;
+  font-size: clamp(1.125rem, 1.8vw, 1.35rem);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -461,7 +472,7 @@ main,
   margin-top: clamp(24px, 4vw, 40px);
   font-family: var(--font-mono);
   font-weight: 500;
-  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
   line-height: 1.1;
   letter-spacing: -0.03em;
   overflow-wrap: anywhere;
@@ -683,8 +694,13 @@ main,
   }
 
   .timeline li {
-    grid-template-columns: 1fr;
-    gap: 4px;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+  }
+
+  .tl-logo {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 
   .section-head .label + .label {
