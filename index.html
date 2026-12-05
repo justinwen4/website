@@ -26,10 +26,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <script src="main.js?v=5" defer></script>
 </head>
 <body>
+  <canvas class="pixel-field" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header container">
@@ -39,7 +40,6 @@
     </a>
     <nav class="nav" aria-label="Primary">
       <a href="#about">About</a>
-      <a href="#work">Work</a>
       <a href="#contact" class="nav-contact">Contact
         <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" /></svg>
       </a>
@@ -58,32 +58,52 @@
       <h1 class="hero-title">Justin Wen<span class="hero-dot">.</span></h1>
     </section>
 
-    <!-- 01 / About -->
+    <!-- About -->
     <section class="section container" id="about" aria-labelledby="about-label">
       <div class="section-head">
-        <h2 id="about-label" class="label">01 / About</h2>
+        <h2 id="about-label" class="label">About</h2>
         <span class="label">Houston, TX / Durham, NC</span>
       </div>
 
       <div class="about">
         <div class="about-text reveal">
           <h3 class="display">About me.</h3>
-          <p class="body">I am a student at Duke University studying Computer Science. I'm currently a research fellow at <a href="https://sparai.org/" target="_blank" rel="noopener">SPAR Research</a> working with <a href="https://palaestraresearch.org/" target="_blank" rel="noopener">Palaestra Research</a>. Previously, I worked at <a href="https://lucidic.ai/" target="_blank" rel="noopener">Lucidic AI</a> on a reflective prompt optimizer. I believe that AI is the quintessential marker of the 21st century. As such, it is appropriate to mobilize our time and energy to make sure it goes right.</p>
+          <p class="body">I am a student at Duke University studying Computer Science. I'm currently a research fellow at <a href="https://sparai.org/" target="_blank" rel="noopener" data-hover="spar-hover">SPAR Research</a> working with <a href="https://palaestraresearch.org/" target="_blank" rel="noopener" data-hover="palaestra-hover">Palaestra Research</a>. Next, I'll be joining <a href="https://mercor.com/" target="_blank" rel="noopener" data-hover="mercor-hover">Mercor</a> as a Member of Technical Staff and <a href="https://www.bridgewater.com/" target="_blank" rel="noopener" data-hover="bridgewater-hover">Bridgewater Associates</a> as an Investment Associate. Previously, I worked at <a href="https://lucidic.ai/" target="_blank" rel="noopener" data-hover="lucidic-hover">Lucidic AI</a> on a reflective prompt optimizer.</p>
           <p class="body">In my free time, I enjoy philosophy. I read (and, occasionally, write) about it on <a href="https://substack.com/@justinwen" target="_blank" rel="noopener">Substack</a>.</p>
         </div>
 
         <ol class="timeline reveal" aria-label="Experience">
-          <li>
+          <li class="tl-current">
+            <span class="tl-when">Summer 2027</span>
+            <div>
+              <p class="tl-role">Investment Associate · <a href="https://www.bridgewater.com/" target="_blank" rel="noopener" data-hover="bridgewater-hover">Bridgewater</a></p>
+              <p class="tl-desc">Incoming</p>
+            </div>
+          </li>
+          <li class="tl-current">
+            <span class="tl-when">Spring 2027</span>
+            <div>
+              <p class="tl-role">Member of Technical Staff · <a href="https://mercor.com/" target="_blank" rel="noopener" data-hover="mercor-hover">Mercor</a></p>
+              <p class="tl-desc">Incoming</p>
+            </div>
+          </li>
+          <li class="tl-current">
             <span class="tl-when">Now</span>
             <div>
-              <p class="tl-role">Research Fellow · <a href="https://sparai.org/" target="_blank" rel="noopener">SPAR</a></p>
-              <p class="tl-desc">Value Leakage</p>
+              <p class="tl-role">Research Fellow · <a href="https://sparai.org/" target="_blank" rel="noopener" data-hover="spar-hover">SPAR</a></p>
+              <p class="tl-desc">Value Leakage, with <a href="https://palaestraresearch.org/" target="_blank" rel="noopener" data-hover="palaestra-hover">Palaestra</a></p>
             </div>
           </li>
           <li>
-            <span class="tl-when">Before</span>
+            <span class="tl-when">Summer 2026</span>
             <div>
-              <p class="tl-role">Research Engineer · <a href="https://lucidic.ai/" target="_blank" rel="noopener">Lucidic AI</a> <span class="faint">(YC W25)</span></p>
+              <p class="tl-role">Startup School · <a href="https://events.ycombinator.com/startup-school-2026" target="_blank" rel="noopener" data-hover="yc-hover">Y Combinator</a></p>
+            </div>
+          </li>
+          <li>
+            <span class="tl-when">Summer 2026</span>
+            <div>
+              <p class="tl-role">Research Engineer · <a href="https://lucidic.ai/" target="_blank" rel="noopener" data-hover="lucidic-hover">Lucidic AI</a> <span class="faint">(YC W25)</span></p>
               <p class="tl-desc">DSPy GEPA</p>
             </div>
           </li>
@@ -98,153 +118,10 @@
       </div>
     </section>
 
-    <!-- 02 / The collection -->
-    <section class="section container" id="work" aria-labelledby="work-label">
-      <div class="section-head">
-        <h2 id="work-label" class="label">02 / The collection</h2>
-        <span class="label">Ideas → things</span>
-      </div>
-
-      <div class="grid">
-        <!-- Photo -->
-        <figure class="card card-photo reveal" aria-label="Workspace">
-          <div class="photo" aria-hidden="true"></div>
-          <!-- Placeholder until there's a real photo (see .photo in styles.css); delete this block when you add one. -->
-          <pre class="photo-term" aria-hidden="true"><span class="faint">~ $</span> whoami
-justin wen
-<span class="faint">~ $</span> cat interests.txt
-alignment · evals · philosophy
-<span class="faint">~ $</span> <span class="blink">▍</span></pre>
-          <figcaption>
-            <span>Room to think.</span>
-            <span>And make.</span>
-          </figcaption>
-        </figure>
-
-        <!-- Project 01: DebateAI -->
-        <article class="card project reveal" data-repo="debateai">
-          <a class="project-link" href="https://debateai.dev" target="_blank" rel="noopener" aria-label="Open DebateAI">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" /></svg>
-          </a>
-          <div class="preview">
-            <div class="window">
-              <div class="window-bar">
-                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="window-title">debateai / generate</span>
-              </div>
-              <div class="window-body">
-                <div class="window-side" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5" /></svg>
-                  <i></i><i></i><i></i>
-                </div>
-                <div class="window-main">
-                  <p class="chat-q">Weigh deterrence against disarmament on magnitude.</p>
-                  <p class="chat-a">Even granting their probability claim, the magnitude calculus favors us: a single failure of deterrence is irreversible, while the risks of disarmament are<span class="caret" aria-hidden="true"></span></p>
-                  <span class="chat-meta">streaming · grounded in 1,000+ docs</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="project-body">
-            <p class="label">AI assistant · Live</p>
-            <div class="project-title">
-              <h3>DebateAI</h3>
-              <span class="project-num">01</span>
-            </div>
-            <p class="project-desc">An AI that reasons like an elite debater. Used by 150+ students, partnered with 8 national debate organizations.</p>
-            <ul class="tags">
-              <li>Next.js</li><li>FastAPI</li><li>pgvector</li><li>Claude</li>
-            </ul>
-            <p class="repo-meta" hidden></p>
-          </div>
-        </article>
-
-        <!-- Project 02: Alignment faking -->
-        <article class="card project reveal" data-repo="alignment-faking-blue-dot">
-          <a class="project-link" href="https://github.com/justinwen4/alignment-faking-blue-dot" target="_blank" rel="noopener" aria-label="Open the alignment faking repository">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" /></svg>
-          </a>
-          <div class="preview">
-            <div class="chart">
-              <div class="chart-head">
-                <span class="chart-big">AF</span>
-                <span class="chart-note">AF-positive scratchpads</span>
-              </div>
-              <div class="bar-row">
-                <span class="bar-label">Baseline</span>
-                <span class="bar"><span class="bar-fill" style="--w: 6.1%"></span></span>
-                <span class="bar-value">6.1%</span>
-              </div>
-              <div class="bar-row">
-                <span class="bar-label">Moral agent</span>
-                <span class="bar"><span class="bar-fill bar-fill-dark" style="--w: 18%"></span></span>
-                <span class="bar-value">18.0%</span>
-              </div>
-              <div class="chart-foot">
-                <span class="chip">Llama 3.3 70B</span>
-                <span class="chart-p">p = 0.121</span>
-              </div>
-            </div>
-          </div>
-          <div class="project-body">
-            <p class="label">Research · AI safety</p>
-            <div class="project-title">
-              <h3>Alignment Faking</h3>
-              <span class="project-num">02</span>
-            </div>
-            <p class="project-desc">Does fine-tuning a model to see itself as a moral agent change alignment-faking behavior? An honest look at a null result.</p>
-            <ul class="tags">
-              <li>Python</li><li>LoRA</li><li>Evals</li>
-            </ul>
-            <p class="repo-meta" hidden></p>
-          </div>
-        </article>
-
-        <!-- Project 03: Civica -->
-        <article class="card project reveal" data-repo="civica">
-          <a class="project-link" href="https://hack-duke.vercel.app" target="_blank" rel="noopener" aria-label="Open Civica">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" /></svg>
-          </a>
-          <div class="preview">
-            <div class="window window-alt">
-              <div class="window-bar">
-                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="window-title">civica / triage</span>
-              </div>
-              <div class="triage">
-                <ol class="pipeline" aria-label="Triage pipeline">
-                  <li class="done">Summarize</li>
-                  <li class="done">Classify</li>
-                  <li class="done">Validate</li>
-                  <li class="active">Score</li>
-                  <li>Route</li>
-                </ol>
-                <div class="case-row"><span class="case-id">APP-0142</span><span class="pill pill-strong">urgent</span><span class="case-score">94</span><span class="case-route">→ needs_review</span></div>
-                <div class="case-row"><span class="case-id">APP-0139</span><span class="pill">medium</span><span class="case-score">61</span><span class="case-route">→ auto_ready</span></div>
-                <div class="case-row faded"><span class="case-id">APP-0137</span><span class="pill">low</span><span class="case-score">23</span><span class="case-route">→ auto_ready</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="project-body">
-            <p class="label">Hackathon · HackDuke</p>
-            <div class="project-title">
-              <h3>Civica</h3>
-              <span class="project-num">03</span>
-            </div>
-            <p class="project-desc">SNAP benefits triage for caseworkers. A nine-phase AI pipeline that brings urgent cases to the top.</p>
-            <ul class="tags">
-              <li>React</li><li>Express</li><li>GPT-4o</li><li>Supabase</li>
-            </ul>
-            <p class="repo-meta" hidden></p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 03 / Contact -->
+    <!-- Contact -->
     <section class="section container" id="contact" aria-labelledby="contact-label">
       <div class="section-head">
-        <h2 id="contact-label" class="label">03 / Contact</h2>
+        <h2 id="contact-label" class="label">Contact</h2>
         <span class="label">Say hello</span>
       </div>
 
@@ -262,9 +139,53 @@ alignment · evals · philosophy
     </section>
   </main>
 
+  <!-- Hover decoration for Palaestra links: a row of dominoes that tips over,
+       a nod to the falling-tile drawing on palaestraresearch.org. Shown by main.js. -->
+  <div id="palaestra-hover" class="hover-deco hover-domino" aria-hidden="true" hidden>
+    <svg viewBox="0 0 320 60" fill="none">
+      <line class="deco-ground" x1="4" y1="54" x2="316" y2="54" />
+      <g class="deco-tiles">
+        <rect x="20"  y="14" width="7" height="40" rx="1.5" style="--i: 0; --tilt: 74deg" />
+        <rect x="46"  y="14" width="7" height="40" rx="1.5" style="--i: 1; --tilt: 70deg" />
+        <rect x="72"  y="14" width="7" height="40" rx="1.5" style="--i: 2; --tilt: 64deg" />
+        <rect x="98"  y="14" width="7" height="40" rx="1.5" style="--i: 3; --tilt: 55deg" />
+        <rect x="124" y="14" width="7" height="40" rx="1.5" style="--i: 4; --tilt: 44deg" />
+        <rect x="150" y="14" width="7" height="40" rx="1.5" style="--i: 5; --tilt: 32deg" />
+        <rect x="176" y="14" width="7" height="40" rx="1.5" style="--i: 6; --tilt: 20deg" />
+        <rect x="202" y="14" width="7" height="40" rx="1.5" style="--i: 7; --tilt: 9deg" />
+        <rect x="228" y="14" width="7" height="40" rx="1.5" style="--i: 8; --tilt: 3deg" />
+        <rect x="254" y="14" width="7" height="40" rx="1.5" style="--i: 9; --tilt: 0deg" />
+        <rect x="280" y="14" width="7" height="40" rx="1.5" style="--i: 10; --tilt: 0deg" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Hover cards for experience links. Logos are each organization's site
+       icon (Mercor's is its GitHub org avatar), saved in assets/logos/. -->
+  <div id="spar-hover" class="hover-deco hover-card" aria-hidden="true" hidden>
+    <img class="hc-mark" src="assets/logos/spar.png" alt="" width="32" height="32" />
+    <span class="hc-text"><strong>SPAR</strong><span>sparai.org ↗</span></span>
+  </div>
+  <div id="mercor-hover" class="hover-deco hover-card" aria-hidden="true" hidden>
+    <img class="hc-mark" src="assets/logos/mercor.png" alt="" width="32" height="32" />
+    <span class="hc-text"><strong>Mercor</strong><span>mercor.com ↗</span></span>
+  </div>
+  <div id="bridgewater-hover" class="hover-deco hover-card" aria-hidden="true" hidden>
+    <img class="hc-mark" src="assets/logos/bridgewater.png" alt="" width="32" height="32" />
+    <span class="hc-text"><strong>Bridgewater Associates</strong><span>bridgewater.com ↗</span></span>
+  </div>
+  <div id="yc-hover" class="hover-deco hover-card" aria-hidden="true" hidden>
+    <img class="hc-mark" src="assets/logos/yc.png" alt="" width="32" height="32" />
+    <span class="hc-text"><strong>Startup School 2026</strong><span>ycombinator.com ↗</span></span>
+  </div>
+  <div id="lucidic-hover" class="hover-deco hover-card" aria-hidden="true" hidden>
+    <img class="hc-mark" src="assets/logos/lucidic.png" alt="" width="32" height="32" />
+    <span class="hc-text"><strong>Lucidic AI</strong><span>lucidic.ai ↗</span></span>
+  </div>
+
   <footer class="site-footer container">
     <span>© <span class="year">2026</span> Justin Wen</span>
-    <span class="faint">Plain HTML &amp; CSS. Content via GitHub.</span>
+    <span class="faint">Plain HTML &amp; CSS.</span>
   </footer>
 </body>
 </html>
